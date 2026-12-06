@@ -19,7 +19,7 @@ function Create() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    const navigate = useNavigate();
+    //const navigate = useNavigate();
 
     try {
       const response = await fetch("http://localhost:3004/post", {
@@ -38,7 +38,7 @@ function Create() {
       }
 
       if (response.ok) {
-        navigate("/post");
+        //navigate("/post");
       }
 
       //console.log("Login successful", data);

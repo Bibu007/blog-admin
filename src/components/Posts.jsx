@@ -31,6 +31,27 @@ function Posts() {
     fetchPosts();
   }, []);
 
+  async function handlePublish(id) {
+    try {
+      const response = await fetch(`http://localhost:3004/${id}/publish`, {
+        method: "PATCH",
+        credentials: "include",
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+
+      setPosts((prevPosts) =>
+        prevPosts.map((post) => (post.id === data.post.id ? data.post : post)),
+      );
+    } catch (error) {
+      setError(error.message);
+    }
+  }
+
   if (loading) {
     return <p>Loading posts...</p>;
   }
@@ -48,11 +69,18 @@ function Posts() {
       ) : (
         posts.map((post) => (
           <div key={post.id} className={styles["post-container"]}>
-            <h3 className={styles["post-title"]}>{post.title}</h3>
-            <p className={styles["post-summary"]}>{post.summary}</p>
-            <Link className={styles["read-more"]} to={`/posts/${post.id}`}>
-              Read more
-            </Link>
+            <div className={styles["post-info-container"]}>
+              <h3 className={styles["post-title"]}>{post.title}</h3>
+              <p className={styles["post-summary"]}>{post.summary}</p>
+              <Link className={styles["read-more"]} to={`/posts/${post.id}`}>
+                Read more
+              </Link>
+            </div>
+            <div className={styles["pub-btn-container"]}>
+              <button onClick={() => handlePublish(post.id)}>
+                {post.isPublished ? "Unpublish" : "Publish"}
+              </button>
+            </div>
           </div>
         ))
       )}
