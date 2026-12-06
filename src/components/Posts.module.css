@@ -1,0 +1,29 @@
+.post-container {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  border-radius: 10px;
+  margin: 5px 50px;
+  padding: 5px 10px;
+}
+
+.post-title {
+  text-align: start;
+}
+
+.main-heading {
+  margin: 40px 50px;
+}
+
+.post-title,
+.post-summary {
+  margin: 5px 5px;
+  color: black;
+}
+
+.read-more {
+  color: blue;
+  font-weight: 500;
+  font-size: 0.8rem;
+  margin-left: 5px;
+}

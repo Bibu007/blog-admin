@@ -1,0 +1,63 @@
+import { useState, useEffect } from "react";
+import styles from "./Posts.module.css";
+import { Link } from "react-router";
+
+function Posts() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchPosts() {
+      try {
+        const response = await fetch("http://localhost:3004/admin/posts", {
+          credentials: "include",
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch posts");
+        }
+
+        const data = await response.json();
+        console.log(data.posts);
+        setPosts(data.posts);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchPosts();
+  }, []);
+
+  if (loading) {
+    return <p>Loading posts...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
+  return (
+    <div>
+      <h1 className={styles["main-heading"]}>Posts</h1>
+
+      {posts.length === 0 ? (
+        <p>No posts available.</p>
+      ) : (
+        posts.map((post) => (
+          <div key={post.id} className={styles["post-container"]}>
+            <h3 className={styles["post-title"]}>{post.title}</h3>
+            <p className={styles["post-summary"]}>{post.summary}</p>
+            <Link className={styles["read-more"]} to={`/posts/${post.id}`}>
+              Read more
+            </Link>
+          </div>
+        ))
+      )}
+    </div>
+  );
+}
+
+export default Posts;
