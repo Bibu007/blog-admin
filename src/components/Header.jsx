@@ -12,10 +12,13 @@ function Header() {
 
   async function handleLogout() {
     try {
-      const response = await fetch("http://localhost:3004/logout", {
-        method: "POST",
-        credentials: "include",
-      });
+      const response = await fetch(
+        "https://blog-server-53c7.onrender.com/logout",
+        {
+          method: "POST",
+          credentials: "include",
+        },
+      );
 
       if (response.ok) {
         setUser(null);

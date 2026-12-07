@@ -10,9 +10,12 @@ function Posts() {
   useEffect(() => {
     async function fetchPosts() {
       try {
-        const response = await fetch("http://localhost:3004/admin/posts", {
-          credentials: "include",
-        });
+        const response = await fetch(
+          "https://blog-server-53c7.onrender.com/admin/posts",
+          {
+            credentials: "include",
+          },
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch posts");
@@ -33,10 +36,13 @@ function Posts() {
 
   async function handlePublish(id) {
     try {
-      const response = await fetch(`http://localhost:3004/${id}/publish`, {
-        method: "PATCH",
-        credentials: "include",
-      });
+      const response = await fetch(
+        `https://blog-server-53c7.onrender.com/${id}/publish`,
+        {
+          method: "PATCH",
+          credentials: "include",
+        },
+      );
 
       const data = await response.json();
 

@@ -17,9 +17,12 @@ function Article() {
   useEffect(() => {
     async function fetchArticle() {
       try {
-        const response = await fetch(`http://localhost:3004/post/${id}`, {
-          credentials: "include",
-        });
+        const response = await fetch(
+          `https://blog-server-53c7.onrender.com/post/${id}`,
+          {
+            credentials: "include",
+          },
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch article");
@@ -38,9 +41,12 @@ function Article() {
 
     async function fetchComments() {
       try {
-        const response = await fetch(`http://localhost:3004/${id}/comments`, {
-          credentials: "include",
-        });
+        const response = await fetch(
+          `https://blog-server-53c7.onrender.com/${id}/comments`,
+          {
+            credentials: "include",
+          },
+        );
 
         if (!response.ok) {
           throw new Error("Failed to fetch comments");
@@ -77,16 +83,19 @@ function Article() {
     e.preventDefault();
 
     try {
-      const response = await fetch(`http://localhost:3004/${id}/comment`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `https://blog-server-53c7.onrender.com/${id}/comment`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            comment: comment,
+          }),
         },
-        credentials: "include",
-        body: JSON.stringify({
-          comment: comment,
-        }),
-      });
+      );
 
       const data = await response.json();
       console.log(data);

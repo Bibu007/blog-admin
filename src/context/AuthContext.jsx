@@ -9,9 +9,12 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     async function fetchUser() {
       try {
-        const response = await fetch("http://localhost:3004/admin/me", {
-          credentials: "include",
-        });
+        const response = await fetch(
+          "https://blog-server-53c7.onrender.com/admin/me",
+          {
+            credentials: "include",
+          },
+        );
 
         if (response.ok) {
           const data = await response.json();

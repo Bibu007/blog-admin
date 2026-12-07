@@ -26,14 +26,17 @@ function Login() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3004/admin/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://blog-server-53c7.onrender.com/admin/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(formData),
         },
-        credentials: "include",
-        body: JSON.stringify(formData),
-      });
+      );
 
       const data = await response.json();
 
@@ -43,9 +46,8 @@ function Login() {
 
       console.log(data);
 
-      setUser(data.user);
-
       if (data.user) {
+        setUser(data.user);
         navigate("/create");
       }
 
