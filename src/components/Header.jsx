@@ -32,7 +32,7 @@ function Header() {
 
   return (
     <header className={styles.header}>
-      <Link to="/">
+      <Link to="/posts">
         <img src={logo} className={styles.logo} alt="Logo" />
       </Link>
 
