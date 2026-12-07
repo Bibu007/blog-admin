@@ -13,6 +13,7 @@ function Posts() {
         const response = await fetch(
           "https://blog-server-53c7.onrender.com/admin/posts",
           {
+            method: "GET",
             credentials: "include",
           },
         );
